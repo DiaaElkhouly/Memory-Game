@@ -17,20 +17,47 @@ document.querySelector(".control-buttons span").onclick = function () {
 
     // Remove Splash Screen
     document.querySelector(".control-buttons").remove();
-    // remove overflow hidden 
+    // remove overflow hidden
     document.querySelector("body").style.overflow = "auto";
 
-    // add music with start game 
+    // add music with start game
     const music1 = document.getElementById("basic-1");
     const music2 = document.getElementById("basic-2");
-
     music1.play();
     music1.onended = () => {
         if (music2) {
             music2.play();
-        };
+        }
     };
+    // timer to end game
+    timerToEnd();
 };
+// timer to end game
+function timerToEnd() {
+    let timer = document.querySelector(".timer");
+    let totalSeconds = 120;
+    let interval = setInterval(() => {
+        let minutes = Math.floor(totalSeconds / 60);
+        let seconds = totalSeconds % 60;
+        timer.textContent = `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+        if (totalSeconds <= 10) {
+            timer.style.color = "red";
+        }
+        if (totalSeconds <= 0) {
+            clearInterval(interval);
+            endGame();
+        }
+        totalSeconds--;
+    }, 1000);
+}
+
+function endGame() {
+    // show popup
+    document.querySelector('.timeout-popup').style.display = 'flex';
+    blocksContainer.classList.add("no-clicking");
+    // add sound to fail
+    document.querySelector("#timeOut").play()
+}
 
 // Effect Duration
 let duration = 1000;

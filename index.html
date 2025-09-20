@@ -15,12 +15,20 @@
 
 <body>
     <div class="control-buttons">
+        <H1>Memory Game</H1>
         <span>Start Game</span>
+    </div>
+    <div class="timeout-popup" style="display:none;">
+        <div class="timeout-content">
+            <h2>Time Out!</h2>
+            <p>Time Out , Try Again</p>
+            <button onclick="location.reload()">Reload</button>
+        </div>
     </div>
     <div class="info-container">
         <div class="name">Hello: <span></span></div>
-        <!-- <button><i class="bi bi-volume-mute"></i></button> -->
-        <div class="tries">Wrong Tries: <span>0</span></div>
+        <div class="timer"></div>
+        <div class="tries">Wrong: <span>0</span></div>
     </div>
     <div class="memory-game-blocks">
         <div class="game-block" data-technology="angular">
@@ -148,6 +156,7 @@
     <audio id="fail" src="audio/metin2_fail_sound.mp3" preload="auto"></audio>
     <audio id="basic-1" src="audio/Ghostrifter-Official-Purple-Dream.mp3" preload="auto"></audio>
     <audio id="basic-2" src="audio/Sunset-Landscape(chosic.com).mp3" preload="auto"></audio>
+    <audio id="timeOut" src="audio/fail.mp3" preload="auto"></audio>
 </body>
 
 </html>

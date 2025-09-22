@@ -222,3 +222,71 @@ body {
 .timeout-content button:hover {
     background: #0288D1;
 }
+/* Popup congrats Style */
+.congrats-popup {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.congrats-content {
+    background: #fff;
+    padding: 40px 30px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 0 20px #0002;
+}
+
+.congrats-content h2 {
+    color: #4CAF50;
+    font-size: 50px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.congrats-content p {
+    margin-bottom: 20px;
+    font-size: 25px;
+    color: #2196F3;
+}
+
+.congrats-content button {
+    background: #03A9F4;
+    color: #fff;
+    border: none;
+    padding: 10px 30px;
+    border-radius: 6px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.congrats-content button:hover {
+    background: #0288D1;
+}
+/* Footer */
+.footer {
+    width: 100%;
+    background: #000;
+    color: #fff;
+    text-align: center;
+    padding: 20px 0;
+    left: 0;
+    bottom: 0;
+    font-size: 20px;
+    letter-spacing: 2px;
+    z-index: 10000;
+}
+.footer .footer-name {
+    text-decoration: none;
+    font-size: 25px;
+    font-weight: bold;
+    color: #03A9F4;
+}

@@ -1,4 +1,3 @@
-console.log(document.querySelector("body"));
 // Select The Start Game Button
 document.querySelector(".control-buttons span").onclick = function () {
     // Prompt Window To Ask For Name
@@ -33,10 +32,11 @@ document.querySelector(".control-buttons span").onclick = function () {
     timerToEnd();
 };
 // timer to end game
+let interval;
 function timerToEnd() {
     let timer = document.querySelector(".timer");
     let totalSeconds = 120;
-    let interval = setInterval(() => {
+    interval = setInterval(() => {
         let minutes = Math.floor(totalSeconds / 60);
         let seconds = totalSeconds % 60;
         timer.textContent = `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
@@ -55,7 +55,7 @@ function endGame() {
     // show popup
     document.querySelector('.timeout-popup').style.display = 'flex';
     blocksContainer.classList.add("no-clicking");
-    // add sound to fail
+    // play sound to fail
     document.querySelector("#timeOut").play()
 }
 
@@ -135,6 +135,15 @@ function checkMatchedBlocks(firstBlock, secondBlock) {
         secondBlock.classList.add("has-match");
 
         document.getElementById("success").play();
+
+        if (blocks.every(block => block.classList.contains('has-match'))) {
+            // stop timer 
+            clearInterval(interval);
+            // show popup
+            document.querySelector(".congrats-popup").style.display = "flex";
+            blocksContainer.classList.add("no-clicking");
+        }
+
     } else {
         triesElement.innerHTML = parseInt(triesElement.innerHTML) + 1;
 
@@ -172,6 +181,9 @@ function shuffle(array) {
     }
     return array;
 }
+// Add Year to footer 
+let year = document.querySelector(".footer span.year");
+year.innerHTML = new Date().getFullYear();
 
 // Current Array [9, 2, 10, 4, 5, 6, 7, 3, 1, 8]
 /*
